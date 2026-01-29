@@ -1,0 +1,63 @@
+# Advanced configuration with multiple distillation techniques
+
+# Data configuration
+data:
+  dataset: cifar10
+  data_dir: ./data
+  batch_size: 64
+  num_workers: 8
+  image_size: 224
+  num_classes: 10
+
+# Model configuration
+model:
+  teacher:
+    name: efficientnet_b0
+    pretrained: true
+    num_classes: 10
+  student:
+    name: mobilenet_v2
+    pretrained: false
+    num_classes: 10
+
+# Training configuration
+training:
+  epochs: 200
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  scheduler: cosine
+  warmup_epochs: 10
+  gradient_clip: 1.0
+  accumulate_grad_batches: 1
+
+# Advanced distillation configuration
+distillation:
+  temperature: 4.0
+  alpha: 0.6  # Weight for distillation loss
+  beta: 0.4   # Weight for task loss
+  loss_type: kl_div
+  feature_distillation: true
+  attention_transfer: true
+  relational_kd: true
+
+# Evaluation configuration
+evaluation:
+  metrics: [accuracy, top5_accuracy, f1_score, precision, recall]
+  save_predictions: true
+  visualize_attention: true
+
+# Logging and checkpointing
+logging:
+  log_dir: ./logs
+  save_dir: ./checkpoints
+  log_interval: 50
+  save_interval: 20
+  use_wandb: true
+  use_tensorboard: true
+
+# System configuration
+system:
+  device: auto
+  mixed_precision: true
+  deterministic: true
+  seed: 42

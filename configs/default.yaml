@@ -1,0 +1,62 @@
+# Default configuration for knowledge distillation
+
+# Data configuration
+data:
+  dataset: cifar10
+  data_dir: ./data
+  batch_size: 32
+  num_workers: 4
+  image_size: 224
+  num_classes: 10
+
+# Model configuration
+model:
+  teacher:
+    name: resnet50
+    pretrained: true
+    num_classes: 10
+  student:
+    name: resnet18
+    pretrained: false
+    num_classes: 10
+
+# Training configuration
+training:
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  scheduler: cosine
+  warmup_epochs: 5
+  gradient_clip: 1.0
+  accumulate_grad_batches: 1
+
+# Distillation configuration
+distillation:
+  temperature: 3.0
+  alpha: 0.7  # Weight for distillation loss
+  beta: 0.3   # Weight for task loss
+  loss_type: kl_div  # kl_div, mse, attention_transfer
+  feature_distillation: true
+  attention_transfer: false
+
+# Evaluation configuration
+evaluation:
+  metrics: [accuracy, top5_accuracy, f1_score]
+  save_predictions: true
+  visualize_attention: false
+
+# Logging and checkpointing
+logging:
+  log_dir: ./logs
+  save_dir: ./checkpoints
+  log_interval: 100
+  save_interval: 10
+  use_wandb: false
+  use_tensorboard: true
+
+# System configuration
+system:
+  device: auto  # auto, cuda, mps, cpu
+  mixed_precision: true
+  deterministic: true
+  seed: 42
